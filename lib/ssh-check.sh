@@ -12,12 +12,12 @@ ssh_check() {
   if [[ "${NO_KEY}" != "TRUE" ]]; then
     trace "Checking SSH configuration"
     if [[ "${REPO_HOST}" == *"bitbucket"* ]]; then
-      "${ssh_cmd}" -oStrictHostKeyChecking=no git@bitbucket.org &> /dev/null; error_status
+      "${ssh_cmd}" -oStrictHostKeyChecking=no git@ssh.bitbucket.org &> /dev/null; error_status
       if [[ "${EXIT_CODE}" != "0" ]]; then
-        error "git@bitbucket.org: SSH check failed (Error code ${EXIT_CODE})"
+        error "git@ssh.bitbucket.org: SSH check failed (Error code ${EXIT_CODE})"
       else
-        [[ "${TEST_SSH}" == "1" ]] && console "git@bitbucket.org: OK"
-        trace "git@bitbucket.org: OK"
+        [[ "${TEST_SSH}" == "1" ]] && console "git@ssh.bitbucket.org: OK"
+        trace "git@ssh.bitbucket.org: OK"
       fi
     elif [[ "${REPO_HOST}" == *"github"* ]]; then
       "${ssh_cmd}" -oStrictHostKeyChecking=no git@github.com &> /dev/null #; error_status     
